@@ -26,3 +26,26 @@ int cReg[MAX_C];
 char cText[MAX_C][100];
 int cStatus[MAX_C];
 int cCount = 0;
+int readInt(){
+
+    int x;
+    while(!(cin>>x)){
+
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout<<"INVALID input, enter a number :";
+    }
+    cin.ignore(1000, '\n');
+    return x;
+}
+
+void readLine(char buff[], int size ){
+
+    cin.getline(buff, size);
+    if (cin.fail()){
+
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
+
+}
