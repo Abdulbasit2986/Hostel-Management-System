@@ -49,3 +49,68 @@ void readLine(char buff[], int size ){
     }
 
 }
+
+bool same(const char a[] , const char b[]){
+    int i = 0;
+    while(a[i] !='\0' && a[i] == b[i]) i++;
+    return a[i] == b[i];
+}
+void copyText(char dest[], const char srs[]){
+
+    int i = 0;
+    for(; src[i] !=  '\0'; i++) dest[i] = src[i];
+    dest[i] ='\0';
+    
+}
+
+void loadData(){
+    ifstream fr("rates.txt");
+    if (fr) fr>>hostelFee>>messRate;
+fr .close();
+for(int f =0;  f< FLOORS; f++)
+for (int r = 0; r <ROOMS; r++)
+roomCount[f][r] = 0;
+ifstream fs("students.txt");
+while (fs && sCount <MAX_S && fs >> sReg[sCount]){
+    fs.ignore();
+    fs.getline(sName[sCount],40);
+    fs.getline(sPhone[sCount],15);
+    fs>>sFloor[sCount]>>sRoom[sCount]>>sFeePaid[sCount]>>sMessDays[cCount];
+    roomCount[sFloor[sCount]][sRoom[sCount]]++;
+sCount++;
+}
+
+fs.close();
+ifstream fc("complaints.txt");
+while(fc && cCount < MAX_C &&fc >> cId[cCount] >> cReg[cCount] >>cStatus[cCount]){ 
+    fc.ignore();
+    fc.getline(cText[cCount] , 100);
+    cCount++;
+}
+fc.close();
+}
+
+void saveStudents(){
+    ofstream fout("students.txt");
+    for(int i = 0; i < sCount; i++){
+        fout <<sReg[i]<<endl<<sName[i]<<endl<<sPhone[i]<<endl;
+        fout<<sFloor[i]<<" "<<sRoom[i]<<"  "sFeePaid[i]<<" "<<sMessDays[i]<<endl;
+
+    }
+    fout.close();
+}
+void saveComplaints(){
+    ofstream fout("complaints.txt");
+    for(int i = 0; i<cCount; i++)
+    fout<<cId[i]<<" "<<cReg[i]<<" "<<cStatus[i]<<endl<<cText[i]<<endl;
+    fout.close();
+}
+
+// recursive rearch , returns index or -1
+int findStudent(int reg[], int n , int key){
+    if(n==0)
+    return -1;
+    if (reg[n-1] == key)
+    return n-1;
+    return findStudent(reg, n-1, key);
+}
