@@ -55,6 +55,7 @@ bool same(const char a[] , const char b[]){
     while(a[i] !='\0' && a[i] == b[i]) i++;
     return a[i] == b[i];
 }
+
 void copyText(char dest[], const char src[]){
 
     int i = 0;
@@ -99,6 +100,7 @@ void saveStudents(){
     }
     fout.close();
 }
+
 void saveComplaints(){
     ofstream fout("complaints.txt");
     for(int i = 0; i<cCount; i++)
@@ -113,4 +115,41 @@ int findStudent(int reg[], int n , int key){
     if (reg[n-1] == key)
     return n-1;
     return findStudent(reg, n-1, key);
+}
+
+void calcBill(int i, int&mess, int&total){
+
+    mess = sMessDays[i] * messRate;
+    total = mess;
+
+    if(sFeePaid[i] == 0){
+        total +=hostelFee;
+    }
+}    
+
+    
+int roomNo(int f, int r){
+
+    return (f + 1) * 100 + r + 1;
+}    
+
+void showRooms(int map[][ROOMS]){
+    
+    cout << "\n--- Room Map (students/" << CAP << ") ---\n";
+
+    for (int f = 0; f < FLOORS; f++){
+        cout << "Floor " << f + 1 << ": ";
+
+        for (int r = 0; r < ROOMS; r++) {
+            cout << roomNo(f, r) << "[" << map[f][r] << "] ";
+        }
+        cout << endl;
+    }
+}
+
+void showStudent(int i) {
+
+    cout << sReg[i] << " | " << sName[i] << " | " << sPhone[i]
+         << " | Room " << roomNo(sFloor[i], sRoom[i])
+         << " | Fee: " << (sFeePaid[i] ? "Paid" : "Unpaid") << " | Mess days: " << sMessDays[i] << endl;
 }
