@@ -55,7 +55,7 @@ bool same(const char a[] , const char b[]){
     while(a[i] !='\0' && a[i] == b[i]) i++;
     return a[i] == b[i];
 }
-void copyText(char dest[], const char srs[]){
+void copyText(char dest[], const char src[]){
 
     int i = 0;
     for(; src[i] !=  '\0'; i++) dest[i] = src[i];
@@ -94,7 +94,7 @@ void saveStudents(){
     ofstream fout("students.txt");
     for(int i = 0; i < sCount; i++){
         fout <<sReg[i]<<endl<<sName[i]<<endl<<sPhone[i]<<endl;
-        fout<<sFloor[i]<<" "<<sRoom[i]<<"  "sFeePaid[i]<<" "<<sMessDays[i]<<endl;
+        fout<<sFloor[i]<<" "<<sRoom[i]<<"  "<<sFeePaid[i]<<" "<<sMessDays[i]<<endl;
 
     }
     fout.close();
