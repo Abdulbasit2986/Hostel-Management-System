@@ -153,3 +153,43 @@ void showStudent(int i) {
          << " | Room " << roomNo(sFloor[i], sRoom[i])
          << " | Fee: " << (sFeePaid[i] ? "Paid" : "Unpaid") << " | Mess days: " << sMessDays[i] << endl;
 }
+
+void addStudent(int* count){
+    if(*count == MAX_S){
+        cout<< "Hostel is full\n";
+        return;
+    }
+    int i = *count;
+    cout<< "Enter Registration No. ";
+    sReg[i] = readInt();
+
+    if(sReg[i] <= 0 || findStudent(sReg, *count, sReg[i]) != -1){ 
+        cout << "Invalid or already added.\n"; return;
+    }
+
+    cout << "Enter name: "; readLine(sName[i], 40);
+    cout << "Enter phone: "; readLine(sPhone[i], 15);
+    showRooms(roomCount);
+    cout << "Enter room number (e.g. 101): ";
+
+    int no = readInt();
+    int f = no / 100 - 1, r = no % 100 - 1;
+
+    if (f < 0 || f >= FLOORS || r < 0 || r >= ROOMS){
+         cout << "Invalid room.\n"; return;
+        }
+    if (roomCount[f][r] == CAP){
+         cout << "Room is full.\n"; return; 
+        }
+        
+    sFloor[i] = f;
+    sRoom[i] = r;
+    sFeePaid[i] = 0;
+    sMessDays[i] = 0;
+    roomCount[f][r]++;
+    (*count)++;
+    saveStudents();
+    cout << sName[i] << " allotted room " << no << endl;
+
+    
+}
