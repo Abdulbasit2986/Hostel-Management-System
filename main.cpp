@@ -190,6 +190,48 @@ void addStudent(int* count){
     (*count)++;
     saveStudents();
     cout << sName[i] << " allotted room " << no << endl;
+ 
+}
 
-    
+void removeStudent(int* count){
+    cout << "Enter Registration No. ";
+    int idx = findStudent(sReg, *count, readInt());
+
+    if (idx == -1){ 
+        cout << "Student not found.\n"; return;
+    }
+
+    int mess, total;
+    calcBill(idx, mess, total);
+
+    if (total > 0){
+         cout << "Student has dues of Rs " << total << ". Clear dues first.\n"; return;
+        }
+
+    roomCount[sFloor[idx]][sRoom[idx]]--;
+
+    for(int i = idx; i < *count - 1; i++){
+        sReg[i] = sReg[i + 1];
+        copyText(sName[i], sName[i + 1]);
+        copyText(sPhone[i], sPhone[i + 1]);
+        sFloor[i] = sFloor[i + 1];
+        sRoom[i] = sRoom[i + 1];
+        sFeePaid[i] = sFeePaid[i + 1];
+        sMessDays[i] = sMessDays[i + 1];
+    }
+
+    (*count)--;
+    saveStudents();
+    cout << "Student removed and room vacated.\n";
+}
+
+bool login(const char correct[]){
+    char pass[20];
+    cout << "Enter password: "; readLine(pass, 20);
+
+    if (!same(pass, correct)){
+        cout << "Wrong password.\n";
+        return false;
+    }
+    return true;
 }
