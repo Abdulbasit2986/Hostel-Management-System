@@ -154,7 +154,8 @@ void showStudent(int i) {
          << " | Fee: " << (sFeePaid[i] ? "Paid" : "Unpaid") << " | Mess days: " << sMessDays[i] << endl;
 }
 
-void addStudent(int* count){
+void addStudent(int* count)
+{
     if(*count == MAX_S){
         cout<< "Hostel is full\n";
         return;
@@ -234,4 +235,60 @@ bool login(const char correct[]){
         return false;
     }
     return true;
+}
+
+void adminMenu(){
+
+    if (!login("admin123"))
+     return;
+
+    int ch;
+    do {
+        cout << "\n--- Admin Menu ---\n1. Add student\n2. Remove student\n3. Room map\n4. Fee defaulters\n5. Change fee and mess rate\n0. Logout\nChoice: ";
+        ch = readInt();
+
+        switch (ch) {
+        case 1: addStudent(&sCount);
+         break;
+        case 2: removeStudent(&sCount);
+         break;
+        case 3: showRooms(roomCount);
+         break;
+        case 4: {
+            bool any = false;
+            for (int i = 0; i < sCount; i++)
+                if (sFeePaid[i] == 0) {
+                    showStudent(i);
+                    any = true;
+                }
+            if (!any) cout << "No defaulters.\n";
+            break;
+        }
+        case 5: {
+            cout << "Hostel fee (current Rs " << hostelFee << "): ";
+
+            int fee = readInt();
+            cout << "Mess rate per day (current Rs " << messRate << "): ";
+
+            int rate = readInt();
+
+            if (fee <= 0 || rate <= 0){
+                 cout << "Invalid values.\n";
+                  break;
+                }
+
+            hostelFee = fee;
+            messRate = rate;
+
+            ofstream fout("rates.txt");
+            
+            fout << hostelFee << " " << messRate;
+            fout.close();
+            cout << "Rates updated.\n";
+            break;
+        }
+        case 0: break;
+        default: cout << "Invalid choice.\n";
+        }
+    } while (ch != 0);
 }
