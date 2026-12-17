@@ -292,3 +292,87 @@ void adminMenu(){
         }
     } while (ch != 0);
 }
+void wardenMenu() {
+    if (!login("warden123")) return;
+
+    int choice;
+    do {
+        cout << "\n--- Warden Menu ---\n";
+        cout << "1. View complaints\n";
+        cout << "2. Resolve complaint\n";
+        cout << "3. Add mess days\n";
+        cout << "4. All students\n";
+        cout << "0. Logout\n";
+        cout << "Choice: ";
+        choice = readInt();
+
+        if (choice == 1) {
+            bool found = false;
+            for (int i = 0; i < cCount; i++) {
+                if (cStatus[i] == 0) {
+                    int idx = findStudent(sReg, sCount, cReg[i]);
+                    cout << "#" << cId[i] << " | Reg " << cReg[i];
+                    if (idx != -1) {
+                        cout << " | Room " << roomNo(sFloor[idx], sRoom[idx]);
+                    }
+                    cout << " | " << cText[i] << endl;
+                    found = true;
+                }
+            }
+            if (!found) {
+                cout << "No pending complaints.\n";
+            }
+        }
+        else if (choice == 2) {
+            cout << "Enter complaint number: ";
+            int compId = readInt();
+            bool resolved = false;
+
+            for (int i = 0; i < cCount; i++) {
+                if (cId[i] == compId && cStatus[i] == 0) {
+                    cStatus[i] = 1;
+                    resolved = true;
+                }
+            }
+
+            if (resolved) {
+                saveComplaints();
+                cout << "Complaint resolved.\n";
+            } else {
+                cout << "Complaint not found.\n";
+            }
+        }
+        else if (choice == 3) {
+            cout << "Enter registration no: ";
+            int regNo = readInt();
+            int idx = findStudent(sReg, sCount, regNo);
+
+            if (idx == -1) {
+                cout << "Student not found.\n";
+            } else {
+                cout << "Number of days ate in mess: ";
+                int days = readInt();
+
+                if (days > 0 && days <= 31) {
+                    sMessDays[idx] = sMessDays[idx] + days;
+                    saveStudents();
+                    cout << "Mess days updated. Total: " << sMessDays[idx] << endl;
+                } else {
+                    cout << "Invalid days.\n";
+                }
+            }
+        }
+        else if (choice == 4) {
+            if (sCount == 0) {
+                cout << "No students.\n";
+            }
+            for (int i = 0; i < sCount; i++) {
+                showStudent(i);
+            }
+        }
+        else if (choice != 0) {
+            cout << "Invalid choice.\n";
+        }
+
+    } while (choice != 0);
+}
