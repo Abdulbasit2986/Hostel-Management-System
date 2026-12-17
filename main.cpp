@@ -375,4 +375,29 @@ void wardenMenu() {
         }
 
     } while (choice != 0);
+}       
+    void myRoom(int s) {
+    cout << "Room " << roomNo(sFloor[s], sRoom[s]) << ", Floor " << sFloor[s] + 1 << endl;
+    bool alone = true;
+    for (int i = 0; i < sCount; i++)
+        if (i != s && sFloor[i] == sFloor[s] && sRoom[i] == sRoom[s]) {
+            cout << "Roommate: " << sName[i] << " (" << sPhone[i] << ")\n";
+            alone = false;
+        }
+    if (alone) cout << "No roommate yet.\n";
+}
+
+void payBill(int s) {
+    int mess, total;
+    calcBill(s, mess, total);
+    if (total == 0) { cout << "No dues.\n"; return; }
+    cout << "Pay Rs " << total << " now? (1 = Yes, 0 = No): ";
+    if (readInt() != 1) return;
+    ofstream fout("receipts.txt", ios::app);
+    fout << "Reg " << sReg[s] << " | " << sName[s] << " | Paid Rs " << total << endl;
+    fout.close();
+    sFeePaid[s] = 1;
+    sMessDays[s] = 0;
+    saveStudents();
+    cout << "Payment done. Receipt saved.\n";
 }
