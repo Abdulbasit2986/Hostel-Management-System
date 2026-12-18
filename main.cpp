@@ -494,4 +494,34 @@ void payBill(int s)
     } 
     while (ch != 0);
 }
+int main()
+ {
+    loadData();
+
+    int choice;
+    do 
+    {
+        cout << "\n===== University Hostel Management System =====\n1. Admin\n2. Warden\n3. Student\n0. Exit\nChoice: ";
+        choice = readInt();
+
+        switch (choice)
+         {
+        case 1: adminMenu(); break;
+
+        case 2: wardenMenu(); break;
+
+        case 3: studentMenu(); break;
+
+        case 0: cout << "Goodbye!\n"; break;
+
+        default: cout << "Invalid choice.\n";
+
+        }
+
+    }
+     while (choice != 0);
+
+    return 0;
+    
+}
 
