@@ -413,3 +413,85 @@ void payBill(int s)
     
      cout << "Payment done. Receipt saved.\n";
 }
+      void studentMenu()
+ {
+    cout << "Enter registration no: ";
+
+    int s = findStudent(sReg, sCount, readInt());
+
+    char phone[15];
+
+    cout << "Enter phone: "; readLine(phone, 15);
+
+    if (s == -1 || !same(sPhone[s], phone)) { cout << "Invalid login.\n"; return; }
+
+    int ch;
+
+    do
+     {
+        cout << "\n--- Welcome " << sName[s] << " ---\n1. My room\n2. My bill\n3. Pay bill\n4. Register complaint\n5. My complaints\n0. Logout\nChoice: ";
+
+        ch = readInt();
+
+        switch (ch)
+         {
+        case 1: myRoom(s); break;
+
+        case 2:
+         {
+            int mess, total;
+
+            calcBill(s, mess, total);
+
+               if (sFeePaid[s]) cout << "Hostel fee: Paid";
+
+            else cout << "Hostel fee: Rs " << hostelFee;
+
+            cout << "\nMess bill: " << sMessDays[s] << " days x Rs " << messRate << " = Rs " << mess;
+
+            cout << "\nTotal due: Rs " << total << endl;
+
+            break;
+        }
+
+        case 3: payBill(s); break;
+
+        case 4:
+
+               if (cCount == MAX_C) { cout << "Complaint box full.\n"; break; }
+
+              cId[cCount] = (cCount == 0) ? 1 : cId[cCount - 1] + 1;
+
+            cReg[cCount] = sReg[s];
+
+            cStatus[cCount] = 0;
+
+            cout << "Write your complaint: "; readLine(cText[cCount], 100);
+
+               cCount++;
+
+            saveComplaints();
+
+            cout << "Complaint registered.\n";
+
+            break;
+
+        case 5:
+
+            for (int i = 0; i < cCount; i++)
+
+                if (cReg[i] == sReg[s])
+
+                    cout << "#" << cId[i] << " " << cText[i] << " - " << (cStatus[i] ? "Resolved" : "Pending") << endl;
+            break;
+
+        case 0: break;
+
+        default: cout << "Invalid choice.\n";
+
+        }
+
+    } 
+    while (ch != 0);
+}
+
